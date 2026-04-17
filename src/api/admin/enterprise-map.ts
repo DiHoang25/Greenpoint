@@ -1,7 +1,9 @@
 // src/api/admin/enterprise-map.ts
 import { readAccessToken } from "@/utils/authStorage";
 
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, ""); // bỏ "/" cuối nếu có
+const DEFAULT_API_BASE_URL =
+  "https://crowdsourced-collection-recycling-platform-dnbye7h0d0c6gkaj.southeastasia-01.azurewebsites.net";
+const BASE_URL = (import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE_URL).replace(/\/+$/, "");
 
 export interface EnterpriseMapLocation {
   id: number;
@@ -70,8 +72,8 @@ export interface EnterpriseDetailMap extends EnterpriseMapLocation {
  * - Nếu không có => dùng relative path (cần Vite proxy)
  */
 function buildApiUrl(path: string) {
-  if (BASE_URL) return `${BASE_URL}${path}`;
-  return path; // relative: "/api/v1/..."
+  const cleanPath = path.startsWith("/") ? path : `/${path}`;
+  return `${BASE_URL}${cleanPath}`;
 }
 
 /** Helper: parse JSON an toàn, tránh lỗi HTML <!doctype ... */

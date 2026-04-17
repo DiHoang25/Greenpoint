@@ -12,13 +12,15 @@ import type {
   AdminDashboardData,
 } from "@/api/types/admin.types";
 
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+const DEFAULT_API_BASE_URL =
+  "https://crowdsourced-collection-recycling-platform-dnbye7h0d0c6gkaj.southeastasia-01.azurewebsites.net";
+const BASE_URL = (import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE_URL).replace(/\/+$/, "");
 const API_VERSION = "/api/v1";
 const ADMIN_DASHBOARD_PATH = `${API_VERSION}/admin/dashboard`;
 
 function buildApiUrl(path: string): string {
-  if (BASE_URL) return `${BASE_URL}${path}`;
-  return path;
+  const cleanPath = path.startsWith("/") ? path : `/${path}`;
+  return `${BASE_URL}${cleanPath}`;
 }
 
 function getAuthHeaders(): HeadersInit {

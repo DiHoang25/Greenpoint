@@ -3,13 +3,23 @@ import { io, Socket } from "socket.io-client";
 let socket: Socket | null = null;
 let currentUserId: number | null = null;
 
+const DEFAULT_API_BASE_URL =
+  "https://crowdsourced-collection-recycling-platform-dnbye7h0d0c6gkaj.southeastasia-01.azurewebsites.net/";
+
 function getSocketUrl() {
   const explicit = import.meta.env.VITE_SOCKET_URL as string | undefined;
-  if (explicit) return explicit;
+  if (explicit) return explicit.replace(/\/+$/, "");
 
-  const apiBase = import.meta.env.VITE_API_BASE_URL as string;
-  if (!apiBase) throw new Error("Missing VITE_API_BASE_URL");
-  return new URL(apiBase).origin; // bỏ /api/v1 -> lấy origin
+  const apiBase = import.meta.env.VITE_API_BASE_URL as string | undefined;
+  if (apiBase) {
+    try {
+      return new URL(apiBase).origin; // bỏ /api/v1 -> lấy origin
+    } catch {
+      console.warn("[socket] Invalid VITE_API_BASE_URL, fallback to default backend origin");
+    }
+  }
+
+  return new URL(DEFAULT_API_BASE_URL).origin;
 }
 
 export const connectSocket = (userId: number) => {
