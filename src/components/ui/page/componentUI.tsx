@@ -379,18 +379,19 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-[120] bg-black/40 backdrop-blur-sm"
+      className="fixed inset-0 z-[120] bg-black/40 backdrop-blur-sm overflow-y-auto"
       onClick={onClose}
     >
-      <div className="min-h-screen px-4 py-10 flex items-start justify-center">
+      <div className="min-h-[100dvh] px-4 py-4 sm:py-10 flex items-start justify-center">
         <div
           className={cx(
             "w-full rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden",
+            "max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-5rem)] flex flex-col",
             widthClass,
           )}
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="p-4 sm:p-5 border-b border-slate-100 flex items-start justify-between gap-3">
+          <div className="p-4 sm:p-5 border-b border-slate-100 flex items-start justify-between gap-3 shrink-0">
             <div className="min-w-0">
               <div className="text-base sm:text-lg font-bold text-slate-900 truncate">
                 {title}
@@ -407,10 +408,10 @@ export function Modal({
             </button>
           </div>
 
-          <div className="p-4 sm:p-5">{children}</div>
+          <div className="p-4 sm:p-5 overflow-y-auto">{children}</div>
 
           {footer ? (
-            <div className="p-4 sm:p-5 border-t border-slate-100 flex items-center justify-end gap-2">
+            <div className="p-4 sm:p-5 border-t border-slate-100 flex items-center justify-end gap-2 shrink-0">
               {footer}
             </div>
           ) : null}

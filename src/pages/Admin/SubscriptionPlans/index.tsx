@@ -383,9 +383,10 @@ function SubscriptionPlanFormModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[1500] bg-black/45" onClick={() => !submitting && onClose()}>
-      <div className="fixed left-1/2 top-1/2 w-[94vw] max-w-xl -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-5 shadow-2xl">
-        <div onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-[1500] bg-black/45 overflow-y-auto" onClick={() => !submitting && onClose()}>
+      <div className="min-h-[100dvh] px-4 py-4 sm:py-8 flex items-start justify-center">
+        <div className="w-[94vw] max-w-xl max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] rounded-2xl bg-white shadow-2xl overflow-hidden">
+          <div className="overflow-y-auto p-5" onClick={(e) => e.stopPropagation()}>
           <h3 className="text-lg font-bold text-slate-900">
             {isEdit ? "Cập nhật gói Đăng kí" : "Tạo gói Đăng kí mới"}
           </h3>
@@ -512,6 +513,7 @@ function SubscriptionPlanFormModal({
               </button>
             </div>
           </form>
+          </div>
         </div>
       </div>
     </div>

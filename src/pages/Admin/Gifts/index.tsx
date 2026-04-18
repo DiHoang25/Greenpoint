@@ -584,10 +584,8 @@ function GiftFormModal({ gift, onClose, onSuccess }: GiftFormModalProps) {
       onClose={onClose}
       widthClass="max-w-3xl"
     >
-      <div className="p-6">
-
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
+      {/* Form */}
+      <form onSubmit={handleSubmit} className="space-y-4">
           {/* Name */}
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">
@@ -635,7 +633,7 @@ function GiftFormModal({ gift, onClose, onSuccess }: GiftFormModalProps) {
           </div>
 
           {/* Points and Stock */}
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">
                 Điểm yêu cầu <span className="text-red-500">*</span>
@@ -725,8 +723,7 @@ function GiftFormModal({ gift, onClose, onSuccess }: GiftFormModalProps) {
               {isEditing ? "Cập nhật" : "Tạo mới"}
             </button>
           </div>
-        </form>
-      </div>
+      </form>
     </Modal>
   );
 }
